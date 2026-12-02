@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+<!-- Configuración de la página, fuentes, estilos y scripts -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,9 +16,10 @@
   <script src="js/app.js" defer></script>
 </head>
 <body>
-<div class="demo-banner" role="note">Prototipo académico · datos de ejemplo · no se envían reportes ni solicitudes a terceros. No ingreses datos personales reales.</div>
+<!-- Enlace para saltar al contenido con teclado -->
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
+<!-- Íconos que se reutilizan en toda la página -->
 <svg class="sprite" aria-hidden="true">
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
   <symbol id="i-tacho" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
@@ -26,10 +28,11 @@
   <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
 
-<!-- Header y menú de apartados -->
+<!-- Encabezado con logo y menú -->
 <header class="cabecera">
   <div class="contenedor barra">
     <a class="marca" href="#inicio"><img src="iconos/favicon.svg" alt="" width="40" height="40">Tacho Cerca</a>
+    <!-- Botón de menú para celular -->
     <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">
       <span class="hamburguesa" aria-hidden="true"></span>Menú
     </button>
@@ -47,10 +50,12 @@
   </div>
 </header>
 
+<!-- Contenido principal: 7 apartados -->
 <main id="contenido">
 
-  <!-- Apartado Inicio (landing page) · HU45, HU46, HU28 -->
+  <!-- Apartado Inicio -->
   <section id="inicio" class="apartado" aria-labelledby="t-inicio">
+    <!-- Portada con propuesta de valor -->
     <div class="seccion hero">
       <div class="contenedor dos-columnas">
         <div>
@@ -74,7 +79,7 @@
       </div>
     </div>
 
-
+    <!-- Cifras del problema -->
     <div class="seccion oscuro">
       <div class="contenedor">
         <p class="etiqueta">El problema</p>
@@ -88,6 +93,7 @@
       </div>
     </div>
 
+    <!-- Cómo funciona en tres pasos -->
     <div id="como-funciona" class="seccion">
       <div class="contenedor">
         <p class="etiqueta">Cómo funciona</p>
@@ -118,6 +124,7 @@
       </div>
     </div>
 
+    <!-- Contadores de avisos -->
     <div id="impacto" class="seccion fondo">
       <div class="contenedor">
         <p class="etiqueta">Impacto</p>
@@ -132,6 +139,22 @@
       </div>
     </div>
 
+    <!-- Dato sobre los recicladores -->
+    <div class="seccion oscuro">
+      <div class="contenedor dos-columnas">
+        <div>
+          <p class="etiqueta">Quiénes reciclan</p>
+          <h2>Más de 100 000 recicladores.</h2>
+        </div>
+        <div>
+          <p class="lead">En el Perú hay más de cien mil recicladores y solo una minoría está formalizada. Entrégales tu material separado.</p>
+          <p class="nota">Fuente: INTE-PUCP (2023).</p>
+          <a class="boton" href="#recicladores">Conoce a los recicladores</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiénes somos -->
     <div id="nosotros" class="seccion">
       <div class="contenedor">
         <div class="dos-columnas">
@@ -152,6 +175,7 @@
       </div>
     </div>
 
+    <!-- Llamado final -->
     <div class="seccion cierre">
       <div class="contenedor dos-columnas">
         <h2>¿Tienes algo en la mano? Encuentra dónde botarlo.</h2>
@@ -166,7 +190,7 @@
     </div>
   </section>
 
-  <!-- Apartado Puntos · HU01–HU06, HU08–HU10 -->
+  <!-- Apartado Puntos -->
   <section id="puntos" class="apartado" aria-labelledby="t-puntos" hidden>
     <header class="titular pradera">
       <div class="contenedor">
@@ -175,19 +199,13 @@
       </div>
     </header>
     <div class="contenedor bloque buscador">
+      <!-- Filtros de búsqueda -->
       <div class="panel">
-        <h2 class="oculto">Buscar y filtrar puntos</h2>
-        <form id="form-distrito" role="search">
-          <label for="distrito">¿Dónde estás?</label>
-          <div class="fila">
-            <input id="distrito" type="search" list="lista-distritos" placeholder="Escribe tu distrito" autocomplete="off">
-            <button id="ubicacion" class="boton-icono" type="button" aria-label="Usar mi ubicación">
-              <svg class="icono" aria-hidden="true"><use href="#i-pin"/></svg>
-            </button>
-          </div>
-          <p id="mensaje-ubicacion" class="nota" aria-live="polite"></p>
-        </form>
-        <datalist id="lista-distritos"></datalist>
+        <h2 class="oculto">Filtrar puntos</h2>
+        <label for="distrito">Distrito</label>
+        <select id="distrito" data-distritos>
+          <option value="">Todos</option>
+        </select>
 
         <fieldset class="grupo">
           <legend>¿Qué llevas?</legend>
@@ -201,40 +219,32 @@
           </div>
         </fieldset>
 
-        <label for="campus">Campus</label>
-        <select id="campus">
-          <option value="">Todos los puntos</option>
-          <option value="todos">Dentro de cualquier campus</option>
-          <option>UPC Monterrico</option>
-          <option>UPC San Isidro</option>
-          <option>UPC San Miguel</option>
-        </select>
-
+        <!-- Cambio entre mapa y lista -->
         <div class="segmentado" role="group" aria-label="Vista de los puntos">
           <button type="button" data-vista="mapa" aria-pressed="true">Mapa</button>
           <button type="button" data-vista="lista" aria-pressed="false">Lista</button>
         </div>
 
         <p id="conteo" class="conteo" aria-live="polite"></p>
-        <div id="cercano" class="tarjeta cercano"></div>
-        <button class="enlace" type="button" data-abrir="dialogo-sugerir">¿Falta un punto? Sugiérelo</button><div class="tarjeta"><h3>Mis favoritos</h3><ul id="favoritos" aria-live="polite"></ul></div>
+        <button class="enlace" type="button" data-abrir="dialogo-sugerir">¿Falta un punto? Sugiérelo</button>
       </div>
 
+      <!-- Mapa, lista y mensaje sin resultados -->
       <div class="vista">
         <div id="mapa" class="mapa">
           <span class="tu" style="left: 42%; top: 50%;"><span class="oculto">Tu ubicación</span></span>
         </div>
         <ul id="lista" class="lista-puntos" hidden></ul>
         <div id="vacio" class="vacio" hidden>
-          <p id="vacio-texto"></p>
+          <p>No hay puntos con estos filtros.</p>
           <button id="limpiar" class="boton oscuro" type="button">Limpiar filtros</button>
-          <button id="sugerir-vacio" class="boton" type="button" data-abrir="dialogo-sugerir">Sugerir un punto</button>
+          <button class="boton" type="button" data-abrir="dialogo-sugerir">Sugerir un punto</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Apartado Guía · HU12–HU17 -->
+  <!-- Apartado Guía -->
   <section id="guia" class="apartado" aria-labelledby="t-guia" hidden>
     <header class="titular sol">
       <div class="contenedor dos-columnas">
@@ -242,16 +252,13 @@
           <p class="etiqueta">02 / Separa</p>
           <h1 id="t-guia" tabindex="-1">Separa bien en 6 pasos.</h1>
         </div>
-        <div>
-          <p class="lead">Sigue estos pasos antes de botar algo. Así tu esfuerzo sí sirve.</p>
-          <button id="compartir" class="boton oscuro" type="button">Compartir guía</button>
-          <p id="mensaje-compartir" class="mensaje" role="status"></p>
-        </div>
+        <p class="lead">Sigue estos pasos antes de botar algo. Así tu esfuerzo sí sirve.</p>
       </div>
     </header>
 
     <div class="contenedor bloque">
-      <div class="tarjeta" style="margin-bottom:2rem"><h2 class="subtitulo">Busca tu residuo</h2><form id="buscar-residuo"><label for="residuo-texto">¿Qué quieres desechar?</label><div class="fila"><input id="residuo-texto" required placeholder="Ej.: lata, botella, envoltura"><button class="boton" type="submit">Buscar</button></div></form><div id="residuo-resultado" role="status" aria-live="polite"></div></div><h2 class="oculto">Los 6 pasos</h2>
+      <h2 class="oculto">Los 6 pasos</h2>
+      <!-- Pasos para separar -->
       <ol class="pasos">
         <li class="paso-guia">
           <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Facility_for_collecting_and_recycling_plastic_containers.JPG?width=960" alt="Botellas de plástico juntadas en un contenedor de rejas para reciclar" width="960" height="720" loading="lazy">
@@ -286,7 +293,7 @@
           <span class="numero">Paso 05</span>
           <h3>Pilas y celulares, aparte</h3>
           <p>Nunca a la basura común: son peligrosos. Guárdalos en un frasco seco.</p>
-          <button class="boton" type="button" data-ver-puntos="pilas">Puntos para pilas</button>
+          <button id="ver-pilas" class="boton" type="button">Puntos para pilas</button>
         </li>
         <li class="paso-guia">
           <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kunststoff-Recycling-Container_in_M%C3%BCnchen,_Maxvorstadt.jpg?width=960" alt="Contenedor de reciclaje de plástico en una vereda" width="960" height="720" loading="lazy">
@@ -299,6 +306,7 @@
       <p class="creditos">Fotos: Wikimedia Commons (Ariel Palmon, Norsk Resirk, Cezary p, Mauro Cateb y saerdnaer), licencias CC BY, CC BY-SA y dominio público.</p>
     </div>
 
+    <!-- Colores de tachos según la NTP -->
     <div id="colores" class="seccion fondo">
       <div class="contenedor">
         <p class="etiqueta">Colores de tachos</p>
@@ -359,7 +367,7 @@
     </div>
   </section>
 
-  <!-- Apartado Avisar · HU19, HU20, HU26, HU27 -->
+  <!-- Apartado Avisar -->
   <section id="avisar" class="apartado" aria-labelledby="t-avisar" hidden>
     <header class="titular oscuro">
       <div class="contenedor dos-columnas">
@@ -373,6 +381,7 @@
 
     <div class="contenedor bloque avisar">
       <div>
+        <!-- Formulario de aviso en tres pasos -->
         <form id="form-aviso" class="formulario" novalidate>
           <fieldset class="paso campo">
             <legend><span>1</span>¿Qué pasa?</legend>
@@ -400,10 +409,9 @@
             <legend><span>2</span>¿Dónde?</legend>
             <div class="campo">
               <label for="av-lugar">Punto o referencia</label>
-              <input id="av-lugar" list="lista-lugares" required maxlength="80" placeholder="Ej.: Tacho blanco · Pabellón A" autocomplete="off" data-error="Indica el lugar o elige un punto." aria-describedby="av-lugar-error">
+              <input id="av-lugar" required maxlength="80" placeholder="Ej.: Tacho blanco · Pabellón A" autocomplete="off" data-error="Indica el lugar o elige un punto." aria-describedby="av-lugar-error">
               <p class="error" id="av-lugar-error"></p>
             </div>
-            <datalist id="lista-lugares"></datalist>
             <div class="campo">
               <label for="av-distrito">Distrito</label>
               <select id="av-distrito" required data-distritos data-error="Elige el distrito." aria-describedby="av-distrito-error">
@@ -432,6 +440,7 @@
           <button class="boton" type="submit">Enviar aviso</button>
         </form>
 
+        <!-- Confirmación con código de seguimiento -->
         <div id="aviso-enviado" class="confirmacion" tabindex="-1" hidden>
           <span class="ok" aria-hidden="true">✓</span>
           <h2>¡Aviso enviado!</h2>
@@ -449,6 +458,7 @@
         </div>
       </div>
 
+      <!-- Tarjetas de ayuda -->
       <aside class="lateral">
         <div class="tarjeta">
           <h2>¿Ya avisaste?</h2>
@@ -464,7 +474,7 @@
     </div>
   </section>
 
-  <!-- Apartado Comunidad · HU22, HU23 -->
+  <!-- Apartado Comunidad -->
   <section id="comunidad" class="apartado" aria-labelledby="t-comunidad" hidden>
     <header class="titular rio">
       <div class="contenedor">
@@ -476,6 +486,7 @@
     <div class="contenedor bloque">
       <div class="dos-columnas zona">
         <div class="tarjeta">
+          <!-- Avisos filtrados por distrito y estado -->
           <h2 class="subtitulo">Avisos de tu zona</h2>
           <div class="fila filtros-zona">
             <label>Distrito
@@ -494,6 +505,7 @@
         </div>
 
         <div id="seguimiento" class="tarjeta">
+          <!-- Consulta de un aviso por código -->
           <h2 class="subtitulo">Sigue tu aviso</h2>
           <form id="form-seguimiento" novalidate>
             <div class="campo">
@@ -511,7 +523,7 @@
     </div>
   </section>
 
-  <!-- Apartado Acopio · HU29, HU30, HU31 -->
+  <!-- Apartado Acopio -->
   <section id="acopio" class="apartado" aria-labelledby="t-acopio" hidden>
     <header class="titular pradera">
       <div class="contenedor dos-columnas">
@@ -527,6 +539,7 @@
     </header>
 
     <div class="contenedor bloque">
+      <!-- Filtros por distrito y material -->
       <div class="filtros-acopio">
         <label for="acopio-distrito">Distrito</label>
         <select id="acopio-distrito" data-distritos>
@@ -542,6 +555,7 @@
         </div>
       </div>
 
+      <!-- Centros de acopio -->
       <h2 class="subtitulo">Centros de acopio</h2>
       <ul id="centros" class="tarjetas">
         <li class="tarjeta" data-distrito="Santiago de Surco" data-materiales="papel plastico latas">
@@ -571,6 +585,7 @@
       </ul>
       <p id="centros-vacio" class="vacio" hidden>No hay centros con estos filtros.</p>
 
+      <!-- Recicladores formalizados -->
       <h2 class="subtitulo">Recicladores formalizados</h2>
       <ul id="recicladores" class="tarjetas">
         <li class="tarjeta" data-distrito="Santiago de Surco">
@@ -596,7 +611,7 @@
     </div>
   </section>
 
-  <!-- Apartado Contacto · HU47, HU48 -->
+  <!-- Apartado Contacto -->
   <section id="contacto" class="apartado" aria-labelledby="t-contacto" hidden>
     <header class="titular sol">
       <div class="contenedor">
@@ -606,6 +621,7 @@
     </header>
 
     <div class="contenedor bloque dos-columnas ayuda">
+      <!-- Preguntas frecuentes -->
       <div id="preguntas">
         <h2 class="subtitulo">Preguntas frecuentes</h2>
         <div class="acordeon" data-unico>
@@ -614,7 +630,7 @@
           <h3><button class="desplegar" type="button" aria-expanded="false" aria-controls="r2" id="p2">¿De dónde salen los puntos?</button></h3>
           <div id="r2" class="respuesta" role="region" aria-labelledby="p2" hidden><p>Los registran municipalidades, universidades y vecinos. Cada punto muestra su última verificación.</p></div>
           <h3><button class="desplegar" type="button" aria-expanded="false" aria-controls="r3" id="p3">¿Qué pasa con mi aviso?</button></h3>
-          <div id="r3" class="respuesta" role="region" aria-labelledby="p3" hidden><p>En esta versión académica se genera un código local. No se comunica con administradores reales.</p></div>
+          <div id="r3" class="respuesta" role="region" aria-labelledby="p3" hidden><p>Llega a quien administra el tacho. Con tu código ves si está recibido, en atención o atendido.</p></div>
           <h3><button class="desplegar" type="button" aria-expanded="false" aria-controls="r4" id="p4">¿Dónde boto pilas o celulares?</button></h3>
           <div id="r4" class="respuesta" role="region" aria-labelledby="p4" hidden><p>Nunca en la basura común. Filtra por «Pilas» o «RAEE» en Puntos.</p></div>
           <h3><button class="desplegar" type="button" aria-expanded="false" aria-controls="r5" id="p5">¿Tacho Cerca compra mi material?</button></h3>
@@ -625,8 +641,9 @@
       </div>
 
       <div id="escribenos">
+        <!-- Formulario de contacto -->
         <h2 class="subtitulo">Escríbenos</h2>
-        <form class="formulario form-simple" data-exito="Formulario validado. Demostración: no se envió el mensaje." novalidate>
+        <form class="formulario form-simple" data-exito="Mensaje enviado, te responderemos pronto." novalidate>
           <div class="campo">
             <label for="con-nombre">Nombre</label>
             <input id="con-nombre" required maxlength="60" autocomplete="name" data-error="Escribe tu nombre." aria-describedby="con-nombre-error">
@@ -663,7 +680,7 @@
 
 </main>
 
-<!-- Footer -->
+<!-- Pie de página -->
 <footer class="pie">
   <div class="contenedor">
     <p class="pie-marca" aria-hidden="true">Tacho Cerca</p>
@@ -674,7 +691,7 @@
   </div>
 </footer>
 
-<!-- Ventanas (diálogos) -->
+<!-- Ventana del video -->
 <dialog id="dialogo-video" class="dialogo ancho" aria-label="Video de Tacho Cerca">
   <div class="dialogo-contenido">
     <form method="dialog"><button class="cerrar" aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button></form>
@@ -683,6 +700,7 @@
   </div>
 </dialog>
 
+<!-- Ventana de detalle del punto -->
 <dialog id="dialogo-punto" class="dialogo" aria-labelledby="punto-titulo">
   <div class="dialogo-contenido">
     <form method="dialog"><button class="cerrar" aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button></form>
@@ -690,11 +708,12 @@
   </div>
 </dialog>
 
+<!-- Ventana para sugerir un punto -->
 <dialog id="dialogo-sugerir" class="dialogo" aria-labelledby="sug-titulo">
   <div class="dialogo-contenido">
     <form method="dialog"><button class="cerrar" aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button></form>
     <h2 id="sug-titulo">Sugerir un punto</h2>
-    <form class="formulario form-simple" data-exito="Sugerencia validada. Demostración: no se envió a revisión externa." novalidate>
+    <form class="formulario form-simple" data-exito="Tu sugerencia está en revisión." novalidate>
       <div class="campo">
         <label for="sug-nombre">Nombre del punto</label>
         <input id="sug-nombre" required maxlength="60" placeholder="Ej.: Tacho de la plaza" data-error="Escribe un nombre." aria-describedby="sug-nombre-error" autofocus>
@@ -712,30 +731,33 @@
         </select>
         <p class="error" id="sug-distrito-error"></p>
       </div>
-      <fieldset class="campo varios">
-        <legend>Residuos que recibe</legend>
-        <div class="casillas">
-          <label><input type="checkbox" value="plastico" data-error="Elige al menos un residuo." aria-describedby="sug-residuos-error">Plástico</label>
-          <label><input type="checkbox" value="papel">Papel</label>
-          <label><input type="checkbox" value="vidrio">Vidrio</label>
-          <label><input type="checkbox" value="metal">Metal</label>
-          <label><input type="checkbox" value="pilas">Pilas</label>
-          <label><input type="checkbox" value="raee">RAEE</label>
-        </div>
-        <p class="error" id="sug-residuos-error"></p>
-      </fieldset>
+      <div class="campo">
+        <label for="sug-material">Residuo que recibe</label>
+        <select id="sug-material" required data-error="Elige un residuo." aria-describedby="sug-material-error">
+          <option value="">Elige una opción</option>
+          <option>Plástico</option>
+          <option>Papel</option>
+          <option>Vidrio</option>
+          <option>Metal</option>
+          <option>Pilas</option>
+          <option>RAEE</option>
+          <option>Varios</option>
+        </select>
+        <p class="error" id="sug-material-error"></p>
+      </div>
       <button class="boton" type="submit">Enviar sugerencia</button>
       <p class="exito" role="status"></p>
     </form>
   </div>
 </dialog>
 
+<!-- Ventana para solicitar recojo -->
 <dialog id="dialogo-recojo" class="dialogo" aria-labelledby="rec-titulo">
   <div class="dialogo-contenido">
     <form method="dialog"><button class="cerrar" aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button></form>
     <h2 id="rec-titulo">Solicitar recojo</h2>
     <p id="rec-asociacion" class="nota"></p>
-    <form class="formulario form-simple" data-exito="Solicitud validada. Demostración: no se envió a la asociación." novalidate>
+    <form class="formulario form-simple" data-exito="Solicitud enviada a la asociación." novalidate>
       <div class="campo">
         <label for="rec-nombre">Nombre</label>
         <input id="rec-nombre" required maxlength="60" autocomplete="name" data-error="Escribe tu nombre." aria-describedby="rec-nombre-error" autofocus>
@@ -748,27 +770,30 @@
         </select>
         <p class="error" id="rec-distrito-error"></p>
       </div>
-      <fieldset class="campo varios">
-        <legend>Materiales</legend>
-        <div class="casillas">
-          <label><input type="checkbox" value="papel" data-error="Elige al menos un material." aria-describedby="rec-materiales-error">Papel y cartón</label>
-          <label><input type="checkbox" value="plastico">Plástico</label>
-          <label><input type="checkbox" value="vidrio">Vidrio</label>
-          <label><input type="checkbox" value="latas">Latas</label>
-        </div>
-        <p class="error" id="rec-materiales-error"></p>
-      </fieldset>
+      <div class="campo">
+        <label for="rec-material">Material</label>
+        <select id="rec-material" required data-error="Elige un material." aria-describedby="rec-material-error">
+          <option value="">Elige una opción</option>
+          <option>Papel y cartón</option>
+          <option>Plástico</option>
+          <option>Vidrio</option>
+          <option>Latas</option>
+          <option>Varios</option>
+        </select>
+        <p class="error" id="rec-material-error"></p>
+      </div>
       <button class="boton" type="submit">Enviar solicitud</button>
       <p class="exito" role="status"></p>
     </form>
   </div>
 </dialog>
 
+<!-- Ventana para registrar un punto de acopio -->
 <dialog id="dialogo-registro" class="dialogo" aria-labelledby="reg-titulo">
   <div class="dialogo-contenido">
     <form method="dialog"><button class="cerrar" aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button></form>
     <h2 id="reg-titulo">Registrar mi punto de acopio</h2>
-    <form class="formulario form-simple" data-exito="Registro validado. Demostración: no se envió a verificación externa." novalidate>
+    <form class="formulario form-simple" data-exito="Registro pendiente de verificación." novalidate>
       <div class="campo">
         <label for="reg-nombre">Nombre del punto</label>
         <input id="reg-nombre" required maxlength="60" data-error="Escribe el nombre del punto." aria-describedby="reg-nombre-error" autofocus>
@@ -781,17 +806,19 @@
         </select>
         <p class="error" id="reg-distrito-error"></p>
       </div>
-      <fieldset class="campo varios">
-        <legend>Materiales que recibes</legend>
-        <div class="casillas">
-          <label><input type="checkbox" value="papel" data-error="Elige al menos un material." aria-describedby="reg-materiales-error">Papel y cartón</label>
-          <label><input type="checkbox" value="plastico">Plástico</label>
-          <label><input type="checkbox" value="vidrio">Vidrio</label>
-          <label><input type="checkbox" value="latas">Latas</label>
-          <label><input type="checkbox" value="raee">RAEE</label>
-        </div>
-        <p class="error" id="reg-materiales-error"></p>
-      </fieldset>
+      <div class="campo">
+        <label for="reg-material">Material que recibes</label>
+        <select id="reg-material" required data-error="Elige un material." aria-describedby="reg-material-error">
+          <option value="">Elige una opción</option>
+          <option>Papel y cartón</option>
+          <option>Plástico</option>
+          <option>Vidrio</option>
+          <option>Latas</option>
+          <option>RAEE</option>
+          <option>Varios</option>
+        </select>
+        <p class="error" id="reg-material-error"></p>
+      </div>
       <label for="reg-horario">Horario</label>
       <input id="reg-horario" maxlength="60" placeholder="Ej.: Lun a vie, 9:00 a 17:00">
       <div class="campo">
