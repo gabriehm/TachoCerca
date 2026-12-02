@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <rect width="1200" height="800" fill="#f8f4ee"/>
+  <g fill="#e4dbcd">
+    <rect x="24" y="24" width="204" height="156" rx="14"/>
+    <rect x="252" y="24" width="204" height="156" rx="14"/>
+    <rect x="24" y="204" width="204" height="152" rx="14"/>
+    <rect x="252" y="204" width="204" height="152" rx="14"/>
+    <rect x="552" y="24" width="304" height="156" rx="14"/>
+    <rect x="880" y="24" width="296" height="156" rx="14"/>
+    <rect x="552" y="204" width="304" height="152" rx="14"/>
+    <rect x="24" y="452" width="204" height="158" rx="14"/>
+    <rect x="252" y="452" width="204" height="158" rx="14"/>
+    <rect x="24" y="634" width="432" height="142" rx="14"/>
+    <rect x="552" y="634" width="304" height="142" rx="14"/>
+    <rect x="880" y="452" width="296" height="324" rx="14"/>
+  </g>
+  <rect x="880" y="204" width="296" height="152" rx="14" fill="#d5efcf"/>
+  <rect x="552" y="452" width="304" height="158" rx="14" fill="#d5efcf"/>
+  <g font-family="Inter, Arial, sans-serif" font-size="18" fill="#8b8f84">
+    <text x="600" y="410">Av. Primavera</text>
+    <text x="510" y="760" transform="rotate(-90 510 760)">Av. Javier Prado</text>
+  </g>
+</svg>
